@@ -29,6 +29,7 @@ ORPHAN_MANAGER = "Orphan"
 logs_buffer: deque[dict[str, Any]] = deque(maxlen=MAX_LOGS)
 seen_managers: set[str] = set()
 subscribers: list[asyncio.Queue] = []
+_next_log_id: int = 0
 
 CTX_REGEX = re.compile(r"\[([a-f0-9]{8})\|")
 LEVEL_ORDER = {"DEBUG": 1, "INFO": 2, "WARN": 3, "ERROR": 4}
@@ -158,6 +159,7 @@ def reevaluate_buffer() -> None:
 
 
 def normalize_entry(raw: dict[str, Any]) -> dict[str, Any]:
+    global _next_log_id
     msg = str(raw.get("message") or raw.get("msg") or "")
     level = str(raw.get("level", "info")).upper()
     if level == "WARNING":
@@ -175,8 +177,9 @@ def normalize_entry(raw: dict[str, Any]) -> dict[str, Any]:
     context_id = ctx_match.group(1) if ctx_match else None
     is_heartbeat = "Subscription Heartbeat" in msg
 
+    _next_log_id += 1
     item = {
-        "id": len(logs_buffer) + 1,
+        "id": _next_log_id,
         "ts": str(ts),
         "level": level,
         "manager_id": manager_id,
@@ -336,7 +339,7 @@ HTML_PAGE = """<!DOCTYPE html>
     --text: #e2e8f0; --muted: #94a3b8;
     --debug: #60a5fa; --info: #34d399; --warn: #fbbf24; --error: #f87171;
   }
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -915,7 +918,7 @@ document.getElementById("clearBtn").addEventListener("click", () => {
 
 async function init() {
   await loadAlarms();
-  const res = await fetch("/api/recent?limit=300");
+  const res = await fetch("/api/recent?limit=3000");
   const data = await res.json();
   syncManagerOptions(data.managers || []);
   for (const item of (data.items || [])) {
