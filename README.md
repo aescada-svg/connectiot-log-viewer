@@ -1,15 +1,7 @@
 ﻿
 # ConnectIoT Log Viewer
 
-Real-time FastAPI log viewer for ConnectIoT with Manager ID and other filtering capabilties, configurable alarm rules, and auto-tailing.
-
-## Header
-
-![ConnectIoT log viewer header](docs/images/logheader.png)
-
-## Log body
-
-![ConnectIoT log viewer body](docs/images/logbody.png)
+Real-time FastAPI log viewer for ConnectIoT with `managerId` filtering, alarm rules, and auto-tailing.
 
 ## Run
 
@@ -17,3 +9,10 @@ Real-time FastAPI log viewer for ConnectIoT with Manager ID and other filtering 
 pip install fastapi uvicorn
 python viewer.py
 
+## Interface
+
+### Header and Controls
+![ConnectIoT Log Viewer Header](docs/images/logheader.png)
+
+### Log Stream View
+![ConnectIoT Log Viewer Stream](docs/images/logbody.png)
