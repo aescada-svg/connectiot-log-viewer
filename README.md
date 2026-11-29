@@ -16,3 +16,6 @@ python viewer.py
 
 ### Log Stream View
 ![ConnectIoT Log Viewer Stream](docs/images/logbody.png)
+
+### Stats View
+![2-Hour Rolling 5-Minute Stats Chart](docs/images/stats.png)
