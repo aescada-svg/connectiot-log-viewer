@@ -5,6 +5,8 @@ import re
 import sys
 import time
 import uuid
+import argparse
+
 from collections import deque
 from datetime import datetime
 from typing import Any
@@ -948,4 +950,15 @@ async def index():
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info")
+    parser = argparse.ArgumentParser(description="ConnectIoT Local Log Viewer")
+    parser.add_argument(
+        "-port",
+        "--port",
+        type=int,
+        default=8000,
+        help="Port to run the server on (default: 8000)",
+    )
+    args = parser.parse_args()
+    print(f"ConnectIoT logger starting. Port: {args.port}", flush=True)
+    uvicorn.run(app, host="0.0.0.0", port=args.port, timeout_graceful_shutdown=2, log_level="warning")
+    print(f"ConnectIoT terminating!", flush=True)
