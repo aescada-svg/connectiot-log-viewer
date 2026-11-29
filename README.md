@@ -3,11 +3,6 @@
 
 Real-time FastAPI log viewer for ConnectIoT with `managerId` filtering, alarm rules, and auto-tailing.
 
-## Run
-
-``````bash
-pip install fastapi uvicorn
-python viewer.py
 
 ## Interface
 
@@ -19,3 +14,9 @@ python viewer.py
 
 ### Stats View
 ![2-Hour Rolling 5-Minute Stats Chart](docs/images/stats.png)
+
+## Run
+
+``````bash
+pip install fastapi uvicorn
+python viewer.py
